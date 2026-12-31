@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IKARUS Quant</title>
+<title>IKARUS DENEME · Gemini</title>
 <meta name="description" content="BIST hisselerinin IKARUS tablosu: ucuz, pahalı ve sinyal veren hisseler.">
 <meta name="theme-color" content="#1D4ED8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="IKARUS">
+<meta name="apple-mobile-web-app-title" content="IK Gemini">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -171,6 +171,7 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
 </style>
 </head>
 <body>
+<div style="background:#B45309;color:#fff;text-align:center;font:600 13px system-ui;padding:6px 10px">DENEME · Gemini · Canlı IKARUS değildir</div>
 <header class="top">
   <div class="wrap">
     <div class="bar">
@@ -238,8 +239,8 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
   const nf = (x, d = 2) => x == null || isNaN(x) ? '–' : Number(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const trLbl = (s) => String(s || '').replace('GENISLEME', 'GENİŞLEME').replace('NOTR', 'NÖTR').replace('DAGITIM', 'DAĞITIM').replace('ALINABILIR', 'ALINABİLİR');
-  function load(k, d) { try { return localStorage.getItem('ik_' + k) || d; } catch (e) { return d; } }
-  function save(k, v) { try { localStorage.setItem('ik_' + k, v); } catch (e) {} }
+  function load(k, d) { try { return localStorage.getItem('ikgemini_' + k) || d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem('ikgemini_' + k, v); } catch (e) {} }
 
   async function fetchData() {
     try {
@@ -365,13 +366,13 @@ footer{font-size:11px;color:var(--mute);padding:8px 0 calc(24px + env(safe-area-
   }
 
   // Bulut listesi (Telegram: "ekle KCHOL 250") her cihazda gorunur; tarayici listesi yalniz bu cihazda.
-  function eldeYerel() { try { return JSON.parse(localStorage.getItem('ik_elde') || '[]'); } catch (e) { return []; } }
+  function eldeYerel() { try { return JSON.parse(localStorage.getItem('ikgemini_elde') || '[]'); } catch (e) { return []; } }
   function elde() {
     const B = (st.bulut || []).map(x => Object.assign({}, x, {bulut: true}));
     const bt = new Set(B.map(x => x.t));
     return B.concat(eldeYerel().filter(x => !bt.has(x.t)));
   }
-  function eldeKaydet(L) { try { localStorage.setItem('ik_elde', JSON.stringify(L.filter(x => !x.bulut).map(({t, fiyat, tarih}) => ({t, fiyat, tarih})))); } catch (e) {} }
+  function eldeKaydet(L) { try { localStorage.setItem('ikgemini_elde', JSON.stringify(L.filter(x => !x.bulut).map(({t, fiyat, tarih}) => ({t, fiyat, tarih})))); } catch (e) {} }
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   const sg2 = (x) => (x >= 0 ? '+' : '−') + nf(Math.abs(x), 0) + '%';
   function eldeKarar(s, alis) {
